@@ -99,7 +99,10 @@ static ofxiOSEAGLView * _instanceRef = nil;
 
         window = dynamic_pointer_cast<ofAppiOSWindow>(ofCreateWindow(windowSettings));
 
-        ofRunApp(app);
+        // UIApplicationMain is already running when a custom app delegate
+        // installs this view. Register the app with the recreated window
+        // without entering (and immediately exiting) the iOS loop again.
+        ofRunApp(window, std::shared_ptr<ofBaseApp>(app));
     }
     
     if(window->isProgrammableRenderer() == true) {
